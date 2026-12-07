@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796550900|3141582';
+const CACHE_VERSION = '1796608598|4066754';
 /** @type {string} */
 const CACHE_PREFIX = 'Childhood Games-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
