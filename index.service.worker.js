@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796608598|4066754';
+const CACHE_VERSION = '1796617485|2947573';
 /** @type {string} */
 const CACHE_PREFIX = 'Childhood Games-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -19,6 +19,13 @@ const CACHED_FILES = ["index.html","index.js","index.offline.html","index.icon.p
 /** @type {string[]} */
 const CACHEABLE_FILES = ["index.wasm","index.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
+// Patched by tools/web/patch-sw.mjs: the engine lives in a cache keyed by its content hash.
+const ENGINE_FILE = 'index.wasm';
+const ENGINE_PREFIX = 'cg-engine-';
+const ENGINE_CACHE = ENGINE_PREFIX + 'fc74679e3b97f768';
+function cacheFor(name) {
+	return caches.open(name === ENGINE_FILE ? ENGINE_CACHE : CACHE_NAME);
+}
 
 self.addEventListener('install', (event) => {
 	event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CACHED_FILES)));
@@ -28,7 +35,7 @@ self.addEventListener('activate', (event) => {
 	event.waitUntil(caches.keys().then(
 		function (keys) {
 			// Remove old caches.
-			return Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key)));
+			return Promise.all(keys.filter((key) => (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) || (key.startsWith(ENGINE_PREFIX) && key !== ENGINE_CACHE)).map((key) => caches.delete(key)));
 		}
 	).then(function () {
 		// Enable navigation preload if available.
@@ -103,11 +110,11 @@ self.addEventListener(
 		if (isNavigate || isCacheable) {
 			event.respondWith((async () => {
 				// Try to use cache first
-				const cache = await caches.open(CACHE_NAME);
+				const cache = await cacheFor(local);
 				if (isNavigate) {
 					// Check if we have full cache during HTML page request.
 					/** @type {Response[]} */
-					const fullCache = await Promise.all(FULL_CACHE.map((name) => cache.match(name)));
+					const fullCache = await Promise.all(FULL_CACHE.map((name) => cacheFor(name).then((c) => c.match(name))));
 					const missing = fullCache.some((v) => v === undefined);
 					if (missing) {
 						try {
