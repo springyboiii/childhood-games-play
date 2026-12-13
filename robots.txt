@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://springyboiii.github.io/childhood-games-play/sitemap.xml

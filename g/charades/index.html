@@ -3,29 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dumb Charades Night · Childhood Games</title>
-<meta name="description" content="Act it out without a word while your team shouts guesses against the clock. The phone hides the card, keeps time and keeps score! Free, no sign-up, no ads.">
+<script>
+// Invite and game links (?room=, ?game=, ?rules=, ?sig=) go straight into the game; the plain
+// page stays a readable page with a Play button. The query is forwarded untouched.
+(function () {
+  var q = location.search.replace(/^\?/, "");
+  if (!/(^|&)(room|game|rules|sig)=/.test(q)) return;
+  document.documentElement.className = "go";
+  if (!/(^|&)game=/.test(q)) q = "game=charades&" + q;
+  location.replace("../../?" + q + location.hash);
+})();
+</script>
+<title>Play Dumb Charades Night online with friends · Childhood Games</title>
+<meta name="description" content="Act it out without a word while your team shouts guesses against the clock. The phone hides the card, keeps time and keeps score! Free, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Childhood Games">
 <meta property="og:title" content="Play Dumb Charades Night with me">
-<meta property="og:description" content="Act it out without a word while your team shouts guesses against the clock. The phone hides the card, keeps time and keeps score! Free, no sign-up, no ads.">
+<meta property="og:description" content="Act it out without a word while your team shouts guesses against the clock. The phone hides the card, keeps time and keeps score! Free, no sign-up.">
 <meta property="og:url" content="https://springyboiii.github.io/childhood-games-play/g/charades/">
 <meta property="og:image" content="https://springyboiii.github.io/childhood-games-play/og/charades.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dumb Charades Night: a free game to play with friends">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play Dumb Charades Night with me">
+<meta name="twitter:description" content="Act it out without a word while your team shouts guesses against the clock. The phone hides the card, keeps time and keeps score! Free, no sign-up.">
 <link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/g/charades/">
 <meta name="theme-color" content="#f4e6cf">
-<script>
-(function () {
-  var q = location.search.replace(/^\?/, "");
-  if (!/(^|&)game=/.test(q)) q = "game=charades" + (q ? "&" + q : "");
-  location.replace("../../?" + q + location.hash);
-})();
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=../../?game=charades"></noscript>
-<style>body{margin:0;background:#f4e6cf;color:#3b2a20;font:20px system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}</style>
+<link rel="stylesheet" href="../../site.css">
+<style>.go body{visibility:hidden}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Dumb Charades Night","description":"Act it out without a word while your team shouts guesses against the clock. The phone hides the card, keeps time and keeps score! Free, no sign-up.","url":"https://springyboiii.github.io/childhood-games-play/g/charades/","image":"https://springyboiii.github.io/childhood-games-play/og/charades.png","genre":["Party"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":2,"maxValue":4},"publisher":{"@type":"Organization","name":"Childhood Games","url":"https://springyboiii.github.io/childhood-games-play/"}}</script>
 </head>
-<body><a href="../../?game=charades">Open Dumb Charades Night</a></body>
+<body>
+<nav class="top" aria-label="Site">
+<a class="brand" href="../../">Childhood Games</a>
+<a href="../../">All games</a>
+</nav>
+<main>
+<h1>Play Dumb Charades Night online with friends</h1>
+<div class="hero">
+<div>
+<p class="lead">Act it out without a word while your team shouts guesses against the clock. The phone hides the card, keeps time and keeps score!</p>
+<ul class="facts"><li>2–4 players</li><li>Party</li><li>Free, no sign-up</li><li>Phone, tablet or computer</li><li>Bots fill empty seats</li></ul>
+<p><a class="play" href="../../?game=charades">Play Dumb Charades Night now</a></p>
+</div>
+<img src="../../og/charades.png" width="1200" height="630" alt="Dumb Charades Night game art">
+</div>
+<p>Dumb Charades Night is a free party game for 2–4 players, in your browser. Make a room, share the link, and friends join from their phone or computer; computer players fill any empty seats. Or pass one phone around the room.</p>
+<h2>How to play Dumb Charades Night</h2>
+<ol>
+<li><strong>Pick an actor.</strong> Only the actor taps Show prompt to actor. Everyone else, look away!</li>
+<li><strong>No talking!.</strong> Start the clock: 60 seconds to act out as many cards as you can.</li>
+<li><strong>Category and words.</strong> Everyone sees the category and the word count. Show them with the gesture.</li>
+<li><strong>Got it! or Skip.</strong> Got it! is a point and the next card. Too hard? Skip it: 2 skips a turn.</li>
+<li><strong>Most points wins.</strong> Every team acts once a round, 5 rounds. A tie shares the win.</li>
+<li><strong>No acting bots.</strong> Bots can't act, so a bot team skips its turn. Play with friends!</li>
+</ol>
+<p class="muted">Every game has a "?" button with these cards, so nobody needs to read the rules first.</p>
+<h2>Play with friends from one link</h2>
+<p>Tap <strong>Play now</strong>, then <strong>Play with family &amp; friends</strong>. You get a link and a short code to send in any chat. Friends open it and land in your room, with no app or account needed. Start whenever you like: computer players take the empty seats.</p>
+<h2>More party games</h2>
+<ul class="more">
+<li><a href="../antakshari/">Antakshari Cards</a></li>
+<li><a href="../atlas/">Atlas</a></li>
+<li><a href="../chalk/">Chalk Telephone</a></li>
+<li><a href="../imposter/">Imposter</a></li>
+<li><a href="../npat/">Name Place Animal Thing</a></li>
+<li><a href="../rmcs/">Raja Mantri Chor Sipahi</a></li>
+<li><a href="../tambola/">Tambola</a></li>
+<li><a href="../wordguess/">Word Guess</a></li>
+</ul>
+</main>
+<footer>
+<a href="../../">All games</a>
+<a href="../../parents.html">For parents</a>
+<a href="../../privacy.html">Privacy</a>
+<a href="../../privacy.html#ads">Ads &amp; privacy choices</a>
+</footer>
+</body>
 </html>

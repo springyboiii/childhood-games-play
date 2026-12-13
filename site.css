@@ -1,0 +1,28 @@
+/* Shared look for the plain text pages (privacy, parents, /g/<id>/ game pages).
+   Original palette from the game's UiTheme: cream, ink, tomato, leaf green. */
+body { font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+	background: #f4e6cf; color: #3b2a20; margin: 0; }
+a { color: #c0492f; }
+.top { max-width: 760px; margin: 0 auto; padding: 14px 20px 0; display: flex; gap: 16px;
+	align-items: center; flex-wrap: wrap; }
+.top .brand { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 14px;
+	color: #e2553f; text-decoration: none; margin-right: auto; }
+.top a { min-height: 44px; display: inline-flex; align-items: center; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; }
+h1 { color: #c0492f; font-size: 1.8em; line-height: 1.2; margin: .6em 0 .3em; }
+h2 { font-size: 1.2em; margin-top: 1.6em; }
+.lead { font-size: 1.12em; color: #5a4535; }
+.muted { color: #725e4e; font-size: .92em; }
+.card { background: #fffaf1; border: 2px solid #e3cfae; border-radius: 16px; padding: 16px 20px; margin: 18px 0; }
+.play { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px;
+	border-radius: 14px; background: #3f9e6e; color: #fff; font-weight: 700; font-size: 1.1em;
+	text-decoration: none; box-shadow: 0 4px 0 #2d7a53; }
+.play:active { transform: translateY(2px); box-shadow: 0 2px 0 #2d7a53; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0; list-style: none; }
+.facts li { background: #efdcbe; border-radius: 999px; padding: 4px 12px; font-size: .92em; }
+.hero { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.hero img { width: 100%; max-width: 360px; height: auto; border-radius: 14px; border: 2px solid #e3cfae; }
+.more { columns: 2 14em; padding-left: 1.1em; }
+footer { max-width: 760px; margin: 0 auto; padding: 18px 20px 40px; border-top: 2px solid #e3cfae;
+	display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .95em; }
+footer a { min-height: 44px; display: inline-flex; align-items: center; }
