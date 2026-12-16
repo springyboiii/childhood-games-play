@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Invite and game links (?room=, ?game=, ?rules=, ?sig=) go straight into the game; the plain
+// page stays a readable page with a Play button. The query is forwarded untouched.
+(function () {
+  var q = location.search.replace(/^\?/, "");
+  if (!/(^|&)(room|game|rules|sig)=/.test(q)) return;
+  document.documentElement.className = "go";
+  if (!/(^|&)game=/.test(q)) q = "game=abacus&" + q;
+  location.replace("../../?" + q + location.hash);
+})();
+</script>
+<title>Play Lamp Flash online with friends · Childhood Games</title>
+<meta name="description" content="Watch the lamps flash and add the numbers in your head. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Childhood Games">
+<meta property="og:title" content="Play Lamp Flash with me">
+<meta property="og:description" content="Watch the lamps flash and add the numbers in your head. Free, no sign-up.">
+<meta property="og:url" content="https://springyboiii.github.io/childhood-games-play/g/abacus/">
+<meta property="og:image" content="https://springyboiii.github.io/childhood-games-play/og/abacus.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lamp Flash: a free game to play with friends">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play Lamp Flash with me">
+<meta name="twitter:description" content="Watch the lamps flash and add the numbers in your head. Free, no sign-up.">
+<link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/g/abacus/">
+<meta name="theme-color" content="#f4e6cf">
+<link rel="stylesheet" href="../../site.css">
+<style>.go body{visibility:hidden}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Lamp Flash","description":"Watch the lamps flash and add the numbers in your head. Free, no sign-up.","url":"https://springyboiii.github.io/childhood-games-play/g/abacus/","image":"https://springyboiii.github.io/childhood-games-play/og/abacus.png","genre":["Learn & play"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"playMode":["SinglePlayer","MultiPlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":8},"publisher":{"@type":"Organization","name":"Childhood Games","url":"https://springyboiii.github.io/childhood-games-play/"}}</script>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+<a class="brand" href="../../">Childhood Games</a>
+<a href="../../">All games</a>
+</nav>
+<main>
+<h1>Play Lamp Flash online with friends</h1>
+<div class="hero">
+<div>
+<p class="lead">Watch the lamps flash and add the numbers in your head.</p>
+<ul class="facts"><li>1–8 players</li><li>Learn &amp; play</li><li>Free, no sign-up</li><li>Phone, tablet or computer</li><li>Bots fill empty seats</li></ul>
+<p><a class="play" href="../../?game=abacus">Play Lamp Flash now</a></p>
+</div>
+<img src="../../og/abacus.png" width="1200" height="630" alt="Lamp Flash game art">
+</div>
+<p>Lamp Flash is a free learn &amp; play game for 1–8 players, in your browser. Make a room, share the link, and friends join from their phone or computer; computer players fill any empty seats. Or pass one phone around the room.</p>
+<h2>How to play Lamp Flash</h2>
+<ol>
+<li><strong>Meet the abacus.</strong> Each rod has one heaven bead worth 5 and four earth beads worth 1.</li>
+<li><strong>Lessons.</strong> Short lessons show place value and the friends of 5 and 10.</li>
+<li><strong>Flash drill.</strong> Watch the lamps, add the numbers in your head, and enter the total.</li>
+<li><strong>Your lamps.</strong> Each new level you reach lights one more lamp on the shelf.</li>
+</ol>
+<p class="muted">Every game has a "?" button with these cards, so nobody needs to read the rules first.</p>
+<h2>Play with friends from one link</h2>
+<p>Tap <strong>Play now</strong>, then <strong>Play with family &amp; friends</strong>. You get a link and a short code to send in any chat. Friends open it and land in your room, with no app or account needed. Start whenever you like: computer players take the empty seats.</p>
+<h2>More learn &amp; play games</h2>
+<ul class="more">
+<li><a href="../sums/">Sabzi Sums</a></li>
+<li><a href="../typing/">Tiffin Typing</a></li>
+</ul>
+</main>
+<footer>
+<a href="../../">All games</a>
+<a href="../../parents.html">For parents</a>
+<a href="../../privacy.html">Privacy</a>
+<a href="../../privacy.html#ads">Ads &amp; privacy choices</a>
+</footer>
+</body>
+</html>
