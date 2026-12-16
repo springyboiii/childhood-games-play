@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797238904|7691964';
+const CACHE_VERSION = '1797393281|18777351';
 /** @type {string} */
 const CACHE_PREFIX = 'Childhood Games-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -106,6 +106,9 @@ self.addEventListener(
 		const referrer = event.request.referrer || '';
 		const base = referrer.slice(0, referrer.lastIndexOf('/') + 1);
 		const local = url.startsWith(base) ? url.replace(base, '') : '';
+		if (local === 'ads.js' || (!isNavigate && !url.startsWith(self.location.origin))) {
+			return; // network-only: ads.js, ad and consent hosts (patched by tools/web/patch-sw.mjs)
+		}
 		const isCacheable = FULL_CACHE.some((v) => v === local) || (base === referrer && base.endsWith(CACHED_FILES[0]));
 		if (isNavigate || isCacheable) {
 			event.respondWith((async () => {

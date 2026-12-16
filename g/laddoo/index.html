@@ -3,29 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laddoo Drop · Childhood Games</title>
-<meta name="description" content="Drop sweets in the jar: two alike melt into a bigger one, all the way up to the festival box. Keep it below the rim! Free, no sign-up, no ads.">
+<script>
+// Invite and game links (?room=, ?game=, ?rules=, ?sig=) go straight into the game; the plain
+// page stays a readable page with a Play button. The query is forwarded untouched.
+(function () {
+  var q = location.search.replace(/^\?/, "");
+  if (!/(^|&)(room|game|rules|sig)=/.test(q)) return;
+  document.documentElement.className = "go";
+  if (!/(^|&)game=/.test(q)) q = "game=laddoo&" + q;
+  location.replace("../../?" + q + location.hash);
+})();
+</script>
+<title>Play Laddoo Drop online · Childhood Games</title>
+<meta name="description" content="Drop sweets in the jar: two alike melt into a bigger one, all the way up to the festival box. Keep it below the rim! Free, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Childhood Games">
 <meta property="og:title" content="Play Laddoo Drop with me">
-<meta property="og:description" content="Drop sweets in the jar: two alike melt into a bigger one, all the way up to the festival box. Keep it below the rim! Free, no sign-up, no ads.">
+<meta property="og:description" content="Drop sweets in the jar: two alike melt into a bigger one, all the way up to the festival box. Keep it below the rim! Free, no sign-up.">
 <meta property="og:url" content="https://springyboiii.github.io/childhood-games-play/g/laddoo/">
 <meta property="og:image" content="https://springyboiii.github.io/childhood-games-play/og/laddoo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Laddoo Drop: a free game to play with friends">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play Laddoo Drop with me">
+<meta name="twitter:description" content="Drop sweets in the jar: two alike melt into a bigger one, all the way up to the festival box. Keep it below the rim! Free, no sign-up.">
 <link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/g/laddoo/">
 <meta name="theme-color" content="#f4e6cf">
-<script>
-(function () {
-  var q = location.search.replace(/^\?/, "");
-  if (!/(^|&)game=/.test(q)) q = "game=laddoo" + (q ? "&" + q : "");
-  location.replace("../../?" + q + location.hash);
-})();
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=../../?game=laddoo"></noscript>
-<style>body{margin:0;background:#f4e6cf;color:#3b2a20;font:20px system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}</style>
+<link rel="stylesheet" href="../../site.css">
+<style>.go body{visibility:hidden}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Laddoo Drop","description":"Drop sweets in the jar: two alike melt into a bigger one, all the way up to the festival box. Keep it below the rim! Free, no sign-up.","url":"https://springyboiii.github.io/childhood-games-play/g/laddoo/","image":"https://springyboiii.github.io/childhood-games-play/og/laddoo.png","genre":["Puzzles"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"playMode":"SinglePlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"publisher":{"@type":"Organization","name":"Childhood Games","url":"https://springyboiii.github.io/childhood-games-play/"}}</script>
 </head>
-<body><a href="../../?game=laddoo">Open Laddoo Drop</a></body>
+<body>
+<nav class="top" aria-label="Site">
+<a class="brand" href="../../">Childhood Games</a>
+<a href="../../">All games</a>
+</nav>
+<main>
+<h1>Play Laddoo Drop online</h1>
+<div class="hero">
+<div>
+<p class="lead">Drop sweets in the jar: two alike melt into a bigger one, all the way up to the festival box. Keep it below the rim!</p>
+<ul class="facts"><li>1 players</li><li>Puzzles</li><li>Free, no sign-up</li><li>Phone, tablet or computer</li></ul>
+<p><a class="play" href="../../?game=laddoo">Play Laddoo Drop now</a></p>
+</div>
+<img src="../../og/laddoo.png" width="1200" height="630" alt="Laddoo Drop game art">
+</div>
+<p>Laddoo Drop is a free puzzles game you play in your browser, on a phone, tablet or computer. Nothing to install and no account needed.</p>
+<h2>How to play Laddoo Drop</h2>
+<ol>
+<li><strong>Aim and drop.</strong> Drag along the top of the jar, let go to drop the sweet.</li>
+<li><strong>Two make one.</strong> Two of the same sweet touching merge into the next sweet up.</li>
+<li><strong>Mind the rim.</strong> A sweet resting above the rim line for 2 seconds ends the game.</li>
+<li><strong>One free shake.</strong> Shake the jar once a game to unstick the pile.</li>
+</ol>
+<p class="muted">Every game has a "?" button with these cards, so nobody needs to read the rules first.</p>
+
+<h2>More puzzles games</h2>
+<ul class="more">
+<li><a href="../bazaar/">Bazaar Triples</a></li>
+<li><a href="../kolam/">Kolam Line</a></li>
+<li><a href="../mithai/">Mithai Match</a></li>
+<li><a href="../rangoli/">Rangoli Pop</a></li>
+<li><a href="../solitaire/">Solitaire</a></li>
+</ul>
+</main>
+<footer>
+<a href="../../">All games</a>
+<a href="../../parents.html">For parents</a>
+<a href="../../privacy.html">Privacy</a>
+<a href="../../privacy.html#ads">Ads &amp; privacy choices</a>
+</footer>
+</body>
 </html>

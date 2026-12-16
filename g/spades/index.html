@@ -3,29 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spades · Childhood Games</title>
-<meta name="description" content="Team up with your partner, bid your tricks and make your contract! Free, no sign-up, no ads.">
+<script>
+// Invite and game links (?room=, ?game=, ?rules=, ?sig=) go straight into the game; the plain
+// page stays a readable page with a Play button. The query is forwarded untouched.
+(function () {
+  var q = location.search.replace(/^\?/, "");
+  if (!/(^|&)(room|game|rules|sig)=/.test(q)) return;
+  document.documentElement.className = "go";
+  if (!/(^|&)game=/.test(q)) q = "game=spades&" + q;
+  location.replace("../../?" + q + location.hash);
+})();
+</script>
+<title>Play Spades online with friends · Childhood Games</title>
+<meta name="description" content="Team up with your partner, bid your tricks and make your contract! Free, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Childhood Games">
 <meta property="og:title" content="Play Spades with me">
-<meta property="og:description" content="Team up with your partner, bid your tricks and make your contract! Free, no sign-up, no ads.">
+<meta property="og:description" content="Team up with your partner, bid your tricks and make your contract! Free, no sign-up.">
 <meta property="og:url" content="https://springyboiii.github.io/childhood-games-play/g/spades/">
 <meta property="og:image" content="https://springyboiii.github.io/childhood-games-play/og/spades.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Spades: a free game to play with friends">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play Spades with me">
+<meta name="twitter:description" content="Team up with your partner, bid your tricks and make your contract! Free, no sign-up.">
 <link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/g/spades/">
 <meta name="theme-color" content="#f4e6cf">
-<script>
-(function () {
-  var q = location.search.replace(/^\?/, "");
-  if (!/(^|&)game=/.test(q)) q = "game=spades" + (q ? "&" + q : "");
-  location.replace("../../?" + q + location.hash);
-})();
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=../../?game=spades"></noscript>
-<style>body{margin:0;background:#f4e6cf;color:#3b2a20;font:20px system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}</style>
+<link rel="stylesheet" href="../../site.css">
+<style>.go body{visibility:hidden}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Spades","description":"Team up with your partner, bid your tricks and make your contract! Free, no sign-up.","url":"https://springyboiii.github.io/childhood-games-play/g/spades/","image":"https://springyboiii.github.io/childhood-games-play/og/spades.png","genre":["Cards"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":4,"maxValue":4},"publisher":{"@type":"Organization","name":"Childhood Games","url":"https://springyboiii.github.io/childhood-games-play/"}}</script>
 </head>
-<body><a href="../../?game=spades">Open Spades</a></body>
+<body>
+<nav class="top" aria-label="Site">
+<a class="brand" href="../../">Childhood Games</a>
+<a href="../../">All games</a>
+</nav>
+<main>
+<h1>Play Spades online with friends</h1>
+<div class="hero">
+<div>
+<p class="lead">Team up with your partner, bid your tricks and make your contract!</p>
+<ul class="facts"><li>4 players</li><li>Cards</li><li>Free, no sign-up</li><li>Phone, tablet or computer</li><li>Bots fill empty seats</li></ul>
+<p><a class="play" href="../../?game=spades">Play Spades now</a></p>
+</div>
+<img src="../../og/spades.png" width="1200" height="630" alt="Spades game art">
+</div>
+<p>Spades is a free cards game for 4 players, in your browser. Make a room, share the link, and friends join from their phone or computer; computer players fill any empty seats. Or pass one phone around the room.</p>
+<h2>How to play Spades</h2>
+<ol>
+<li><strong>Team up.</strong> Your partner sits across from you. Bid how many tricks you will win (0 to 13). You and your partner across the table add your bids together. Nil (0): win no tricks for +100.</li>
+<li><strong>Follow suit.</strong> Follow the suit that was led if you can. If you can't, play anything.</li>
+<li><strong>Spades are trumps.</strong> A spade beats every other suit. Nobody may lead a spade until one has been played.</li>
+<li><strong>Make your contract.</strong> Make it: 10 a trick, +1 per extra trick (a bag). Every 10 bags cost 100. Miss it: lose 10 a trick. First team to 500 wins!</li>
+</ol>
+<p class="muted">Every game has a "?" button with these cards, so nobody needs to read the rules first.</p>
+<h2>Play with friends from one link</h2>
+<p>Tap <strong>Play now</strong>, then <strong>Play with family &amp; friends</strong>. You get a link and a short code to send in any chat. Friends open it and land in your room, with no app or account needed. Start whenever you like: computer players take the empty seats.</p>
+<h2>More cards games</h2>
+<ul class="more">
+<li><a href="../bluff/">Bluff</a></li>
+<li><a href="../callbreak/">Callbreak</a></li>
+<li><a href="../donkey/">Donkey</a></li>
+<li><a href="../eights/">Crazy Eights</a></li>
+<li><a href="../gofish/">Go Fish</a></li>
+<li><a href="../hearts/">Hearts</a></li>
+<li><a href="../jodi/">Jodi</a></li>
+<li><a href="../rummy/">Rummy</a></li>
+<li><a href="../solitaire/">Solitaire</a></li>
+</ul>
+</main>
+<footer>
+<a href="../../">All games</a>
+<a href="../../parents.html">For parents</a>
+<a href="../../privacy.html">Privacy</a>
+<a href="../../privacy.html#ads">Ads &amp; privacy choices</a>
+</footer>
+</body>
 </html>
