@@ -1,61 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy and ads · The Games Tin</title>
-<meta name="description" content="What The Games Tin stores, how online rooms connect, and how ads work: non-personalised, child-treated, never during play.">
-<link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/privacy.html">
-<link rel="stylesheet" href="site.css">
+<title>The Games Tin has moved</title>
+<meta name="referrer" content="strict-origin">
+<link rel="canonical" href="https://thegamestin.com/privacy.html">
+<noscript><meta http-equiv="refresh" content="0; url=https://thegamestin.com/privacy.html"></noscript>
+<style>body{background:#f4e6cf;color:#3b2a20;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:20vh 24px}a{color:#c0492f}</style>
 </head>
 <body>
-<nav class="top" aria-label="Site">
-<a class="brand" href="./">The Games Tin</a>
-<a href="./">← Back to the games</a>
-</nav>
-<main>
-<h1>Privacy and ads</h1>
-<p class="muted">Last updated: 14 December 2026.</p>
-<p>The Games Tin is a free browser game. We built it to collect as little as possible. You don't sign up, and we never ask for an email, phone number or real name.</p>
-
-<h2>What stays on your device</h2>
-<p>Your settings (sound, speed), your player name, avatar and colour, house rules you saved, and a short token that lets you rejoin a room after a disconnect. They are kept in your browser's local storage and never sent to us. Clearing your browser data removes them.</p>
-
-<h2>Playing online with friends</h2>
-<p>Online games connect your device directly to the other players' devices (peer-to-peer, WebRTC). The players in your room see the name and avatar you chose. To set up the connection, a small matchmaking server run on Cloudflare passes connection details (including network addresses) between the players in a room. It doesn't store game content; room data is deleted shortly after the room closes. When a direct connection isn't possible, traffic may be relayed through Cloudflare's TURN service, which only forwards it.</p>
-
-<h2>Anonymous counts</h2>
-<p>The matchmaking server keeps anonymous daily totals, such as how many rooms were created, how many connections succeeded and which games or rule presets were played. These counts have no names, IDs or IP addresses and can't identify you.</p>
-
-<h2 id="ads">Ads</h2>
-<p>Ads keep the games free. Only when ads are switched on for the site, this is how they work:</p>
-<ul>
-<li><strong>Never during play.</strong> Ads show on menus and between finished games, never over a board, never mid-turn and never while a game is running.</li>
-<li><strong>Never on a friend's first visit.</strong> When you open a friend's invite link, that visit stays ad-free.</li>
-<li><strong>Not before you've played.</strong> No banner shows until you've finished a game, and no full-screen ad until your second. At most one ad per finished game, at least three minutes apart, and a few per visit at most.</li>
-<li><strong>Non-personalised and treated as for children.</strong> Every ad request is marked as child-directed, so the ad provider shows only non-personalised ads and doesn't build an interest profile from your visit.</li>
-<li><strong>Not offline.</strong> If you installed the app and play offline, ads don't load at all.</li>
-<li><strong>Nothing sold by us.</strong> We don't sell, share or collect your data for ads. We never see who you are.</li>
-</ul>
-<p><strong>Who serves them.</strong> Ads come from Google (AdSense and its Ad Placement API for games). When an ad loads, Google may use cookies or similar storage and receive your IP address and browser details, to show the ad, limit how often it repeats, count views and prevent fraud. Google's own policy explains this: <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
-<p><strong>Your choices.</strong> In the EEA, the UK and Switzerland, Google's consent message asks you first, with Accept, Reject and Manage choices of equal weight. Rejecting never blocks play. To change your answer later, open <em>Settings → Ads &amp; privacy → Privacy choices</em> in the game. An ad blocker also works: the games carry on without ads.</p>
-<p>While ads are switched off for the site, as they are at the time of writing, no ad script loads, no consent message appears and the game sets no cookies.</p>
-
-<h2>Children</h2>
-<p>The game is suitable for families. We don't knowingly collect personal information from anyone, including children. Player names are chosen freely, so we suggest using a nickname. See also the page <a href="parents.html">for parents and carers</a>.</p>
-
-<h2>Changes and contact</h2>
-<p>If this policy changes, we'll update this page and the date above. Questions: open an issue on the project's public page.</p>
-
-<h2>Credits</h2>
-<p>The game uses these fonts under the SIL Open Font License 1.1: Nunito (The Nunito Project Authors); Noto Sans Tamil, Noto Sans Devanagari, Noto Sans Math and Noto Sans Symbols 2 (The Noto Project Authors; the Math and Symbols 2 files are subsets); Atkinson Hyperlegible (Braille Institute of America), used for the "Clear letters" option in Tiffin Typing. The license text is at <a href="https://openfontlicense.org">openfontlicense.org</a>. All game art and sounds are original and drawn in code.</p>
-<p>Puzzle Dash uses chess puzzles from the <a href="https://database.lichess.org/">Lichess puzzle database</a>, released under CC0. Thanks to Lichess and its players. Postcard Atlas uses map shapes from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</p>
-</main>
-<footer>
-<a href="./">All games</a>
-<a href="parents.html">For parents</a>
-<a href="privacy.html">Privacy</a>
-<a href="privacy.html#ads">Ads &amp; privacy choices</a>
-</footer>
+<h1>We've moved to thegamestin.com</h1>
+<p><a id="go" href="https://thegamestin.com/privacy.html">Taking you there…</a></p>
+<script src="/childhood-games-play/save-move.js"></script>
+<script>
+(async function () {
+	const NEW = 'https://thegamestin.com';
+	const path = '/' + location.pathname.slice('/childhood-games-play/'.length).replace(/(^|\/)index\.html$/, '$1');
+	const next = path + location.search;
+	let to = NEW + next;
+	document.getElementById('go').href = to;
+	try {
+		// Take the retired service worker away, or it would keep showing the old build.
+		const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration('/childhood-games-play/');
+		if (reg) await reg.unregister();
+	} catch (e) { /* forwarding still works */ }
+	try {
+		const files = await SaveMove.readSaves();
+		if (Object.keys(files).length) {
+			const data = await SaveMove.encode(files);
+			if (data.length <= SaveMove.MAX_CHARS) to = NEW + '/moved.html?next=' + encodeURIComponent(next) + '#' + data;
+		}
+	} catch (e) { console.warn('Saves could not be read:', e); }
+	location.replace(to);
+}());
+</script>
 </body>
 </html>

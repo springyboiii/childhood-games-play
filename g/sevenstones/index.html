@@ -3,80 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// Invite and game links (?room=, ?game=, ?rules=, ?sig=) go straight into the game; the plain
-// page stays a readable page with a Play button. The query is forwarded untouched.
-(function () {
-  var q = location.search.replace(/^\?/, "");
-  if (!/(^|&)(room|game|rules|sig)=/.test(q)) return;
-  document.documentElement.className = "go";
-  if (!/(^|&)game=/.test(q)) q = "game=sevenstones&" + q;
-  location.replace("../../?" + q + location.hash);
-})();
-</script>
-<title>Play Seven Stones online with friends · The Games Tin</title>
-<meta name="description" content="Knock down the stone stack, then rebuild it before you're hit. Free, no sign-up.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Games Tin">
-<meta property="og:title" content="Play Seven Stones with me">
-<meta property="og:description" content="Knock down the stone stack, then rebuild it before you're hit. Free, no sign-up.">
-<meta property="og:url" content="https://springyboiii.github.io/childhood-games-play/g/sevenstones/">
-<meta property="og:image" content="https://springyboiii.github.io/childhood-games-play/og/sevenstones.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Seven Stones: a free game to play with friends">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Play Seven Stones with me">
-<meta name="twitter:description" content="Knock down the stone stack, then rebuild it before you're hit. Free, no sign-up.">
-<link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/g/sevenstones/">
-<meta name="theme-color" content="#f4e6cf">
-<link rel="stylesheet" href="../../site.css">
-<style>.go body{visibility:hidden}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Seven Stones","description":"Knock down the stone stack, then rebuild it before you're hit. Free, no sign-up.","url":"https://springyboiii.github.io/childhood-games-play/g/sevenstones/","image":"https://springyboiii.github.io/childhood-games-play/og/sevenstones.png","genre":["Street games"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":2,"maxValue":4},"publisher":{"@type":"Organization","name":"The Games Tin","url":"https://springyboiii.github.io/childhood-games-play/"}}</script>
+<title>The Games Tin has moved</title>
+<meta name="referrer" content="strict-origin">
+<link rel="canonical" href="https://thegamestin.com/g/sevenstones/">
+<noscript><meta http-equiv="refresh" content="0; url=https://thegamestin.com/g/sevenstones/"></noscript>
+<style>body{background:#f4e6cf;color:#3b2a20;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:20vh 24px}a{color:#c0492f}</style>
 </head>
 <body>
-<nav class="top" aria-label="Site">
-<a class="brand" href="../../">The Games Tin</a>
-<a href="../../">All games</a>
-</nav>
-<main>
-<h1>Play Seven Stones online with friends</h1>
-<div class="hero">
-<div>
-<p class="lead">Knock down the stone stack, then rebuild it before you're hit.</p>
-<ul class="facts"><li>2–4 players</li><li>Street games</li><li>Free, no sign-up</li><li>Phone, tablet or computer</li><li>Bots fill empty seats</li></ul>
-<p><a class="play" href="../../?game=sevenstones">Play Seven Stones now</a></p>
-</div>
-<img src="../../og/sevenstones.png" width="1200" height="630" alt="Seven Stones game art">
-</div>
-<p>Seven Stones is a free street game for 2–4 players, in your browser. Make a room, share the link, and friends join from their phone or computer; computer players fill any empty seats. Or pass one phone around the room.</p>
-<h2>How to play Seven Stones</h2>
-<ol>
-<li><strong>Break.</strong> Throw at the stack from the line when the arrow lines up. 3 tries.</li>
-<li><strong>Rebuild.</strong> Carry stones one at a time and stack them biggest first.</li>
-<li><strong>Tag.</strong> Defenders throw the ball at seekers. No walking with the ball: pass or throw!</li>
-<li><strong>Steady hands.</strong> A new stone wobbles: a ball flying close knocks it off.</li>
-<li><strong>Lagori!.</strong> Finish the stack to score. Tag every seeker to stop them. Then swap.</li>
-</ol>
-<p class="muted">Every game has a "?" button with these cards, so nobody needs to read the rules first.</p>
-<h2>Play with friends from one link</h2>
-<p>Tap <strong>Play now</strong>, then <strong>Play with family &amp; friends</strong>. You get a link and a short code to send in any chat. Friends open it and land in your room, with no app or account needed. Start whenever you like: computer players take the empty seats.</p>
-<h2>More street games</h2>
-<ul class="more">
-<li><a href="../gillidanda/">Gilli-danda</a></li>
-<li><a href="../kabaddi/">Kabaddi</a></li>
-<li><a href="../kannamoochi/">Kannamoochi</a></li>
-<li><a href="../khokho/">Kho-kho</a></li>
-<li><a href="../langdi/">Langdi</a></li>
-<li><a href="../nondi/">Nondi</a></li>
-<li><a href="../vishamrit/">Vish-Amrit</a></li>
-</ul>
-</main>
-<footer>
-<a href="../../">All games</a>
-<a href="../../parents.html">For parents</a>
-<a href="../../privacy.html">Privacy</a>
-<a href="../../privacy.html#ads">Ads &amp; privacy choices</a>
-</footer>
+<h1>We've moved to thegamestin.com</h1>
+<p><a id="go" href="https://thegamestin.com/g/sevenstones/">Taking you there…</a></p>
+<script src="/childhood-games-play/save-move.js"></script>
+<script>
+(async function () {
+	const NEW = 'https://thegamestin.com';
+	const path = '/' + location.pathname.slice('/childhood-games-play/'.length).replace(/(^|\/)index\.html$/, '$1');
+	const next = path + location.search;
+	let to = NEW + next;
+	document.getElementById('go').href = to;
+	try {
+		// Take the retired service worker away, or it would keep showing the old build.
+		const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration('/childhood-games-play/');
+		if (reg) await reg.unregister();
+	} catch (e) { /* forwarding still works */ }
+	try {
+		const files = await SaveMove.readSaves();
+		if (Object.keys(files).length) {
+			const data = await SaveMove.encode(files);
+			if (data.length <= SaveMove.MAX_CHARS) to = NEW + '/moved.html?next=' + encodeURIComponent(next) + '#' + data;
+		}
+	} catch (e) { console.warn('Saves could not be read:', e); }
+	location.replace(to);
+}());
+</script>
 </body>
 </html>

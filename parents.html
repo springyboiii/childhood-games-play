@@ -1,58 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For parents and carers · The Games Tin</title>
-<meta name="description" content="What to expect from The Games Tin: no sign-up, no chat, no purchases, no strangers, and ads that stay out of play.">
-<link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/parents.html">
-<link rel="stylesheet" href="site.css">
+<title>The Games Tin has moved</title>
+<meta name="referrer" content="strict-origin">
+<link rel="canonical" href="https://thegamestin.com/parents.html">
+<noscript><meta http-equiv="refresh" content="0; url=https://thegamestin.com/parents.html"></noscript>
+<style>body{background:#f4e6cf;color:#3b2a20;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:20vh 24px}a{color:#c0492f}</style>
 </head>
 <body>
-<nav class="top" aria-label="Site">
-<a class="brand" href="./">The Games Tin</a>
-<a href="./">← Back to the games</a>
-</nav>
-<main>
-<h1>For parents and carers</h1>
-<p class="muted">Last updated: 14 December 2026.</p>
-<p>The Games Tin is a free collection of traditional board, card, party and street games. Here is what to expect.</p>
-
-<h2>What it does not have</h2>
-<ul>
-<li>No in-app purchases, no coins, no loot boxes. Free with ads that stay out of play (see <a href="#ads">Ads</a>).</li>
-<li>No accounts or sign-up, and no email or phone number is asked for.</li>
-<li>No chat or voice. Players can only send a small fixed set of emoji and quick phrases (for example "nice" or "gg").</li>
-<li>No strangers: you play with the people you share a room link or code with, plus computer players.</li>
-</ul>
-
-<h2 id="ads">Ads</h2>
-<p>Ads pay for the games. When they are switched on for the site:</p>
-<ul>
-<li>They never appear during a game, only on menus and between finished games, and never on a friend's first visit from an invite link.</li>
-<li>Every ad request is marked as child-directed, so only non-personalised ads are shown and no interest profile is built. The ad provider (Google) also blocks ad categories that aren't suitable for children under that setting.</li>
-<li>Ads never give rewards that change a game with friends, and there's nothing to buy, so a tap on an ad can't cost money in the game.</li>
-<li>Playing offline from the installed app never loads ads.</li>
-</ul>
-<p>Ads are not switched on at the time of writing. The <a href="privacy.html#ads">privacy page</a> has the details and your consent choices.</p>
-
-<h2>Playing with friends</h2>
-<p>One person creates a room and shares a link or a short code. Only people with the link or code can join. The players see each other's nickname, picture and colour. Please suggest a nickname rather than a real name.</p>
-
-<h2>Good first games for little ones</h2>
-<p><a href="g/memory/">Memory</a>, <a href="g/noughts/">Noughts &amp; Crosses</a>, <a href="g/fourrow/">Four in a Row</a>, <a href="g/snakes/">Snakes &amp; Ladders</a> and <a href="g/ludo/">Ludo</a> need little or no reading. Every game has a "?" button with short picture-and-text how-to-play cards.</p>
-
-<h2>Comfort settings</h2>
-<p>Settings has sound and volume, vibration, reduced motion, shape marks for colour-blind players and easy-read cards with big numbers. Games against computer players have a speed setting and can be paused by leaving the game from the Menu button.</p>
-
-<h2>What is stored</h2>
-<p>Only on your device: settings, nickname and picture. See the <a href="privacy.html">privacy page</a>.</p>
-</main>
-<footer>
-<a href="./">All games</a>
-<a href="parents.html">For parents</a>
-<a href="privacy.html">Privacy</a>
-<a href="privacy.html#ads">Ads &amp; privacy choices</a>
-</footer>
+<h1>We've moved to thegamestin.com</h1>
+<p><a id="go" href="https://thegamestin.com/parents.html">Taking you there…</a></p>
+<script src="/childhood-games-play/save-move.js"></script>
+<script>
+(async function () {
+	const NEW = 'https://thegamestin.com';
+	const path = '/' + location.pathname.slice('/childhood-games-play/'.length).replace(/(^|\/)index\.html$/, '$1');
+	const next = path + location.search;
+	let to = NEW + next;
+	document.getElementById('go').href = to;
+	try {
+		// Take the retired service worker away, or it would keep showing the old build.
+		const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration('/childhood-games-play/');
+		if (reg) await reg.unregister();
+	} catch (e) { /* forwarding still works */ }
+	try {
+		const files = await SaveMove.readSaves();
+		if (Object.keys(files).length) {
+			const data = await SaveMove.encode(files);
+			if (data.length <= SaveMove.MAX_CHARS) to = NEW + '/moved.html?next=' + encodeURIComponent(next) + '#' + data;
+		}
+	} catch (e) { console.warn('Saves could not be read:', e); }
+	location.replace(to);
+}());
+</script>
 </body>
 </html>

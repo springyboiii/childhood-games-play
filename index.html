@@ -2,198 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-<title>The Games Tin: free games to play with friends</title>
-<!-- Branded loader + link previews (D43; research 08 GR-1, 10 ON-9, 13 #1-2). No room
-     code or name is ever written into this cached page. -->
-<meta name="description" content="Ludo, Snakes &amp; Ladders, cards, party games and more. Play with friends from one link. Free, no sign-up.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Games Tin">
-<meta property="og:title" content="The Games Tin: play with friends from one link">
-<meta property="og:description" content="Ludo, Snakes &amp; Ladders, cards, party games and more. Free, no sign-up.">
-<meta property="og:url" content="https://springyboiii.github.io/childhood-games-play/">
-<meta property="og:image" content="https://springyboiii.github.io/childhood-games-play/og/site.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Games Tin: Ludo, Snakes and Ladders, cards and more">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4e6cf">
-<link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/">
-<script>document.documentElement.className = 'js';</script>
-<style>
-html, body, #canvas { margin: 0; padding: 0; border: 0; }
-body { background: #f4e6cf; color: #3b2a20; overflow: hidden; touch-action: none;
-	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
-#canvas { display: block; }
-/* Ad bands (docs/research/ui/ads.md). Without a publisher id #stage is display:contents and
-   the slots are hidden, so the page lays out exactly like a lone full-window canvas. */
-#stage { display: contents; }
-.ad-slot { display: none; }
-body.ads-on #stage { display: grid; width: 100vw; height: 100vh; height: 100dvh;
-	grid-template: "top top" auto "game side" minmax(0, 1fr) "bottom bottom" auto / minmax(0, 1fr) auto; }
-body.ads-on #canvas { grid-area: game; width: 100%; height: 100%; min-width: 0; min-height: 0; }
-body.ads-on .ad-slot { display: flex; align-items: center; justify-content: center; overflow: hidden;
-	position: relative; height: 0; visibility: hidden; background: #efdcbe; }
-body.ads-on #slot-top { grid-area: top; }
-body.ads-on #slot-bottom { grid-area: bottom; }
-body.ads-on #slot-side { grid-area: side; width: 0; height: auto; }
-body.ads-on #slot-top.reserved, body.ads-on #slot-bottom.reserved { height: var(--band, 50px); }
-body.ads-on #slot-side.reserved { width: 300px; }
-body.ads-on .ad-slot.filled { visibility: visible; }
-@media (min-width: 760px) and (min-height: 600px) { body.ads-on { --band: 90px; } }
-.ad-why { position: absolute; right: 4px; bottom: 2px; font-size: 11px; color: #725e4e; }
-#ad-test { position: fixed; left: 0; top: 0; z-index: 9; background: #e2553f; color: #fff;
-	font-size: 11px; padding: 2px 6px; border-bottom-right-radius: 6px; pointer-events: none; }
-#canvas:focus { outline: none; }
-#status { position: absolute; inset: 0; display: flex; flex-direction: column;
-	align-items: center; justify-content: center; gap: 18px; background: #f4e6cf;
-	text-align: center; padding: 24px; box-sizing: border-box; transition: opacity .25s; }
-#status.fade { opacity: 0; }
-.die { width: 84px; height: 84px; border-radius: 20px; background: #fffaf1;
-	border: 3px solid #d8c3a3; box-shadow: 0 8px 18px rgba(59,42,32,.18);
-	position: relative; animation: tumble 1.1s ease-in-out infinite; }
-.die i { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #e2553f; }
-.die i:nth-child(1) { top: 14px; left: 14px; } .die i:nth-child(2) { top: 14px; right: 14px; }
-.die i:nth-child(3) { top: 34px; left: 34px; }
-.die i:nth-child(4) { bottom: 14px; left: 14px; } .die i:nth-child(5) { bottom: 14px; right: 14px; }
-@keyframes tumble { 0% { transform: rotate(0) translateY(0); } 40% { transform: rotate(200deg) translateY(-14px); }
-	70% { transform: rotate(350deg) translateY(0); } 100% { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .die { animation: none; } }
-#brand { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #e2553f; font-weight: 700; }
-#title { font-size: 30px; font-weight: 700; margin: 0; }
-#sub { font-size: 16px; color: #725e4e; max-width: 22em; line-height: 1.4; margin: 0; }
-#pitch { font-size: 17px; max-width: 22em; line-height: 1.4; margin: 0; display: none; }
-/* The crawlable game list and FAQ (generated). With JS it sits just below the window, out of
-   sight and out of the tab order (inert); without JS it is the page. Never moves the canvas. */
-#about { max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.5; }
-#about ul { padding-left: 1.2em; columns: 2 12em; }
-#about a { color: #c0492f; }
-html.js #about { position: fixed; top: 100%; left: 0; right: 0; }
-#bar { width: min(260px, 70vw); height: 10px; border-radius: 6px; background: #e8d6b8; overflow: hidden; }
-#bar span { display: block; height: 100%; width: 8%; background: #3f9e6e; border-radius: 6px; transition: width .2s; }
-#notice { display: none; background: #fffaf1; border: 2px solid #e2553f; border-radius: 12px;
-	padding: 14px 18px; max-width: 26em; line-height: 1.4; }
-</style>
-<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<link rel="manifest" href="index.manifest.json">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Games Tin has moved</title>
+<meta name="referrer" content="strict-origin">
+<link rel="canonical" href="https://thegamestin.com/">
+<noscript><meta http-equiv="refresh" content="0; url=https://thegamestin.com/"></noscript>
+<style>body{background:#f4e6cf;color:#3b2a20;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:20vh 24px}a{color:#c0492f}</style>
 </head>
 <body>
-<div id="stage">
-<div id="slot-top" class="ad-slot"></div>
-<canvas id="canvas">Your browser does not support the canvas tag.</canvas>
-<div id="slot-side" class="ad-slot"></div>
-<div id="slot-bottom" class="ad-slot"></div>
-</div>
-<noscript>The Games Tin needs JavaScript turned on.</noscript>
-<div id="status" role="status" aria-live="polite">
-	<div class="die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-	<div id="brand">The Games Tin</div>
-	<p id="title">Getting the board ready…</p>
-	<p id="pitch">Ludo, Snakes &amp; Ladders, cards, party and street games. Free, no sign-up.</p>
-	<p id="sub"></p>
-	<div id="bar"><span></span></div>
-	<div id="notice"></div>
-</div>
-<!-- site-pages:start (generated by tools/site-pages.sh; edit the template there) -->
-<section id="about" aria-labelledby="about-title">
-<h1 id="about-title">The Games Tin: free traditional games to play with friends</h1>
-<p>70 games you grew up with: Ludo, Snakes &amp; Ladders, Carrom, Rummy, Callbreak, Imposter, street games like Kho-kho and Kabaddi, and more. Make a room, share one link, and family and friends join from any phone or computer. Computer players fill the empty seats. Free, no sign-up.</p>
-<nav aria-label="All games">
-<h3>Race &amp; chase</h3><ul><li><a href="g/ludo/">Ludo</a></li><li><a href="g/snakes/">Snakes &amp; Ladders</a></li><li><a href="g/starcheckers/">Star Checkers</a></li><li><a href="g/pallanguzhi/">Pallanguzhi</a></li></ul>
-<h3>Strategy</h3><ul><li><a href="g/goatstigers/">Goats &amp; Tigers</a></li><li><a href="g/mill/">Mill</a></li><li><a href="g/draughts/">Draughts</a></li><li><a href="g/reversi/">Reversi</a></li><li><a href="g/chess/">Chess</a></li></ul>
-<h3>Cards</h3><ul><li><a href="g/jodi/">Jodi</a></li><li><a href="g/donkey/">Donkey</a></li><li><a href="g/bluff/">Bluff</a></li><li><a href="g/eights/">Crazy Eights</a></li><li><a href="g/gofish/">Go Fish</a></li><li><a href="g/rummy/">Rummy</a></li><li><a href="g/callbreak/">Callbreak</a></li><li><a href="g/hearts/">Hearts</a></li><li><a href="g/spades/">Spades</a></li><li><a href="g/solitaire/">Solitaire</a></li></ul>
-<h3>Party</h3><ul><li><a href="g/imposter/">Imposter</a></li><li><a href="g/rmcs/">Raja Mantri Chor Sipahi</a></li><li><a href="g/tambola/">Tambola</a></li><li><a href="g/wordguess/">Word Guess</a></li><li><a href="g/npat/">Name Place Animal Thing</a></li><li><a href="g/chalk/">Chalk Telephone</a></li><li><a href="g/antakshari/">Antakshari Cards</a></li><li><a href="g/charades/">Dumb Charades Night</a></li><li><a href="g/atlas/">Atlas</a></li><li><a href="g/tales/">Two Truths &amp; a Tall Tale</a></li><li><a href="g/parcel/">Passing the Parcel</a></li><li><a href="g/wink/">Wink Murder</a></li></ul>
-<h3>Pencil &amp; paper</h3><ul><li><a href="g/dots/">Dots &amp; Boxes</a></li><li><a href="g/noughts/">Noughts &amp; Crosses</a></li><li><a href="g/fourrow/">Four in a Row</a></li><li><a href="g/seabattle/">Sea Battle</a></li><li><a href="g/memory/">Memory</a></li><li><a href="g/fivedice/">Five Dice</a></li><li><a href="g/kolam/">Kolam Line</a></li><li><a href="g/npat/">Name Place Animal Thing</a></li></ul>
-<h3>Puzzles</h3><ul><li><a href="g/rangoli/">Rangoli Pop</a></li><li><a href="g/laddoo/">Laddoo Drop</a></li><li><a href="g/bazaar/">Bazaar Triples</a></li><li><a href="g/mithai/">Mithai Match</a></li><li><a href="g/kolam/">Kolam Line</a></li><li><a href="g/solitaire/">Solitaire</a></li></ul>
-<h3>Flick &amp; aim</h3><ul><li><a href="g/carrom/">Carrom</a></li><li><a href="g/goli/">Goli</a></li><li><a href="g/pool/">Pool</a></li><li><a href="g/golf/">Mini Golf</a></li><li><a href="g/gulel/">Gulel Splash</a></li><li><a href="g/artillery/">Hill Cannons</a></li></ul>
-<h3>Arcade</h3><ul><li><a href="g/snakearena/">Kolam Trails</a></li><li><a href="g/colourburst/">Colour Burst</a></li><li><a href="g/kitefight/">Kite Fight</a></li><li><a href="g/mangomischief/">Mango Mischief</a></li><li><a href="g/orchardraid/">Orchard Raid</a></li><li><a href="g/paperboats/">Paper Boats</a></li><li><a href="g/hooprace/">Hoop Race</a></li><li><a href="g/pambaram/">Pambaram</a></li></ul>
-<h3>Street games</h3><ul><li><a href="g/sevenstones/">Seven Stones</a></li><li><a href="g/gillidanda/">Gilli-danda</a></li><li><a href="g/khokho/">Kho-kho</a></li><li><a href="g/langdi/">Langdi</a></li><li><a href="g/kabaddi/">Kabaddi</a></li><li><a href="g/nondi/">Nondi</a></li><li><a href="g/vishamrit/">Vish-Amrit</a></li><li><a href="g/kannamoochi/">Kannamoochi</a></li></ul>
-<h3>Learn &amp; play</h3><ul><li><a href="g/typing/">Tiffin Typing</a></li><li><a href="g/sums/">Sabzi Sums</a></li><li><a href="g/abacus/">Lamp Flash</a></li><li><a href="g/flags/">Postcard Atlas</a></li><li><a href="g/puzzlerace/">Puzzle Dash</a></li><li><a href="g/mela/">Mela Stalls</a></li></ul>
-</nav>
-<h2>Questions</h2>
-<h3>Is it free?</h3><p>Yes. There is nothing to buy: no coins, no in-app purchases.</p>
-<h3>Do I need an account?</h3><p>No. Pick a nickname and play. Nothing to sign up for and nothing to install.</p>
-<h3>Can I play on my phone?</h3><p>Yes, in any up-to-date browser on a phone, tablet or computer. You can also install it as an app, and games against bots then work offline.</p>
-<h3>How do my friends join?</h3><p>Start a game with friends and send the link or the short room code. Only people with the link can join.</p>
-<h3>Are there ads?</h3><p>The games may show ads to stay free, but never during play and never on a friend's first visit. See <a href="privacy.html#ads">how ads work</a> and the page <a href="parents.html">for parents</a>.</p>
-</section>
-<!-- site-pages:end -->
-<script src="g/names.js"></script>
-<script src="ads.js"></script>
-<script src="index.js"></script>
+<h1>We've moved to thegamestin.com</h1>
+<p><a id="go" href="https://thegamestin.com/">Taking you there…</a></p>
+<script src="/childhood-games-play/save-move.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":5788164,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
-const GODOT_THREADS_ENABLED = false;
-// Ads (web/ads.js): without a publisher id this does nothing. With one, the canvas follows
-// its grid cell so the banner bands sit outside it.
-if (window.CGAds) { window.CGAds.prepare(GODOT_CONFIG); }
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const status = document.getElementById('status');
-	const title = document.getElementById('title');
-	const sub = document.getElementById('sub');
-	const bar = document.querySelector('#bar span');
-	const notice = document.getElementById('notice');
-	const about = document.getElementById('about');
-	if (about) { about.inert = true; }
-	const q = new URLSearchParams(location.search);
-	const id = (q.get('game') || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
-	const names = window.CG_GAME_NAMES || {};
-	const name = names[id] || (id ? id.charAt(0).toUpperCase() + id.slice(1) : '');
-	let seen = false;
-	try { seen = localStorage.getItem('cg_loaded') === '1'; } catch (e) { /* private mode */ }
-	if (q.get('room')) {
-		title.textContent = name ? 'Joining ' + name + '…' : 'Joining your friends…';
-	} else if (name) {
-		title.textContent = 'Opening ' + name + '…';
-	}
-	sub.textContent = seen ? 'Almost there.'
-		: 'The first visit takes a moment to download. After that it opens instantly, even offline.';
-	// First visit: say what this is while the engine downloads (cold visitors from a share link).
-	if (!seen) { document.getElementById('pitch').style.display = 'block'; }
-
-	let done = false;
-	// A first download that stops moving for ~8 s gets a reassuring line, not a frozen bar.
-	let lastMove = Date.now();
-	const stall = setInterval(() => {
-		if (done) { clearInterval(stall); return; }
-		if (Date.now() - lastMove > 8000) { sub.textContent = 'Still downloading. A slow connection can take a minute; it only happens once.'; }
-	}, 1000);
-	function fail(err) {
-		console.error(err);
-		const text = err instanceof Error ? err.message : (typeof err === 'string' ? err : 'Something went wrong while loading.');
-		notice.textContent = text + ' Try reloading the page.';
-		notice.style.display = 'block';
-		title.textContent = 'This didn\'t load';
-		done = true;
-	}
-
-	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
-	if (missing.length !== 0) {
-		fail('This browser is missing features the games need (' + missing.join(', ') + '). Try an up-to-date Chrome, Safari, Edge or Firefox.');
-		return;
-	}
-	engine.startGame({
-		onProgress: function (current, total) {
-			if (current > 0 && total > 0) {
-				bar.style.width = Math.max(8, Math.round(100 * current / total)) + '%';
-				lastMove = Date.now();
-			}
-		},
-	}).then(() => {
-		done = true;
-		try { localStorage.setItem('cg_loaded', '1'); } catch (e) { /* private mode */ }
-		bar.style.width = '100%';
-		// Keep the cream loader until the engine's first frames are on screen.
-		setTimeout(() => { status.classList.add('fade'); setTimeout(() => status.remove(), 300); }, 150);
-		// The ad tag loads only now (and never without a publisher id), so it can't delay the loader.
-		if (window.CGAds) { window.CGAds.start(); }
-	}, fail);
+(async function () {
+	const NEW = 'https://thegamestin.com';
+	const path = '/' + location.pathname.slice('/childhood-games-play/'.length).replace(/(^|\/)index\.html$/, '$1');
+	const next = path + location.search;
+	let to = NEW + next;
+	document.getElementById('go').href = to;
+	try {
+		// Take the retired service worker away, or it would keep showing the old build.
+		const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration('/childhood-games-play/');
+		if (reg) await reg.unregister();
+	} catch (e) { /* forwarding still works */ }
+	try {
+		const files = await SaveMove.readSaves();
+		if (Object.keys(files).length) {
+			const data = await SaveMove.encode(files);
+			if (data.length <= SaveMove.MAX_CHARS) to = NEW + '/moved.html?next=' + encodeURIComponent(next) + '#' + data;
+		}
+	} catch (e) { console.warn('Saves could not be read:', e); }
+	location.replace(to);
 }());
 </script>
 </body>
 </html>
-

@@ -3,80 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// Invite and game links (?room=, ?game=, ?rules=, ?sig=) go straight into the game; the plain
-// page stays a readable page with a Play button. The query is forwarded untouched.
-(function () {
-  var q = location.search.replace(/^\?/, "");
-  if (!/(^|&)(room|game|rules|sig)=/.test(q)) return;
-  document.documentElement.className = "go";
-  if (!/(^|&)game=/.test(q)) q = "game=donkey&" + q;
-  location.replace("../../?" + q + location.hash);
-})();
-</script>
-<title>Play Donkey online with friends · The Games Tin</title>
-<meta name="description" content="Follow suit and shed your cards. Last one holding cards is the Donkey! Free, no sign-up.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Games Tin">
-<meta property="og:title" content="Play Donkey with me">
-<meta property="og:description" content="Follow suit and shed your cards. Last one holding cards is the Donkey! Free, no sign-up.">
-<meta property="og:url" content="https://springyboiii.github.io/childhood-games-play/g/donkey/">
-<meta property="og:image" content="https://springyboiii.github.io/childhood-games-play/og/donkey.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Donkey: a free game to play with friends">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Play Donkey with me">
-<meta name="twitter:description" content="Follow suit and shed your cards. Last one holding cards is the Donkey! Free, no sign-up.">
-<link rel="canonical" href="https://springyboiii.github.io/childhood-games-play/g/donkey/">
-<meta name="theme-color" content="#f4e6cf">
-<link rel="stylesheet" href="../../site.css">
-<style>.go body{visibility:hidden}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Donkey","description":"Follow suit and shed your cards. Last one holding cards is the Donkey! Free, no sign-up.","url":"https://springyboiii.github.io/childhood-games-play/g/donkey/","image":"https://springyboiii.github.io/childhood-games-play/og/donkey.png","genre":["Cards"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":3,"maxValue":6},"publisher":{"@type":"Organization","name":"The Games Tin","url":"https://springyboiii.github.io/childhood-games-play/"}}</script>
+<title>The Games Tin has moved</title>
+<meta name="referrer" content="strict-origin">
+<link rel="canonical" href="https://thegamestin.com/g/donkey/">
+<noscript><meta http-equiv="refresh" content="0; url=https://thegamestin.com/g/donkey/"></noscript>
+<style>body{background:#f4e6cf;color:#3b2a20;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:20vh 24px}a{color:#c0492f}</style>
 </head>
 <body>
-<nav class="top" aria-label="Site">
-<a class="brand" href="../../">The Games Tin</a>
-<a href="../../">All games</a>
-</nav>
-<main>
-<h1>Play Donkey online with friends</h1>
-<div class="hero">
-<div>
-<p class="lead">Follow suit and shed your cards. Last one holding cards is the Donkey!</p>
-<ul class="facts"><li>3–6 players</li><li>Cards</li><li>Free, no sign-up</li><li>Phone, tablet or computer</li><li>Bots fill empty seats</li></ul>
-<p><a class="play" href="../../?game=donkey">Play Donkey now</a></p>
-</div>
-<img src="../../og/donkey.png" width="1200" height="630" alt="Donkey game art">
-</div>
-<p>Donkey is a free cards game for 3–6 players, in your browser. Make a room, share the link, and friends join from their phone or computer; computer players fill any empty seats. Or pass one phone around the room.</p>
-<h2>How to play Donkey</h2>
-<ol>
-<li><strong>Follow the suit.</strong> The holder of the A♠ starts, and must lead it. Then everyone must play a card of the suit that was led, if they have one.</li>
-<li><strong>Can't follow? Cut.</strong> No card of that suit? Play any card. The trick stops, and whoever played the highest card of the led suit picks up ALL the cards.</li>
-<li><strong>Escape the donkey.</strong> If everyone follows, the trick is thrown away. Empty your hand and you are safe. The last player holding cards is the Donkey!</li>
-</ol>
-<p class="muted">Every game has a "?" button with these cards, so nobody needs to read the rules first.</p>
-<h2>Play with friends from one link</h2>
-<p>Tap <strong>Play now</strong>, then <strong>Play with family &amp; friends</strong>. You get a link and a short code to send in any chat. Friends open it and land in your room, with no app or account needed. Start whenever you like: computer players take the empty seats.</p>
-<h2>More cards games</h2>
-<ul class="more">
-<li><a href="../bluff/">Bluff</a></li>
-<li><a href="../callbreak/">Callbreak</a></li>
-<li><a href="../eights/">Crazy Eights</a></li>
-<li><a href="../gofish/">Go Fish</a></li>
-<li><a href="../hearts/">Hearts</a></li>
-<li><a href="../jodi/">Jodi</a></li>
-<li><a href="../rummy/">Rummy</a></li>
-<li><a href="../solitaire/">Solitaire</a></li>
-<li><a href="../spades/">Spades</a></li>
-</ul>
-</main>
-<footer>
-<a href="../../">All games</a>
-<a href="../../parents.html">For parents</a>
-<a href="../../privacy.html">Privacy</a>
-<a href="../../privacy.html#ads">Ads &amp; privacy choices</a>
-</footer>
+<h1>We've moved to thegamestin.com</h1>
+<p><a id="go" href="https://thegamestin.com/g/donkey/">Taking you there…</a></p>
+<script src="/childhood-games-play/save-move.js"></script>
+<script>
+(async function () {
+	const NEW = 'https://thegamestin.com';
+	const path = '/' + location.pathname.slice('/childhood-games-play/'.length).replace(/(^|\/)index\.html$/, '$1');
+	const next = path + location.search;
+	let to = NEW + next;
+	document.getElementById('go').href = to;
+	try {
+		// Take the retired service worker away, or it would keep showing the old build.
+		const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration('/childhood-games-play/');
+		if (reg) await reg.unregister();
+	} catch (e) { /* forwarding still works */ }
+	try {
+		const files = await SaveMove.readSaves();
+		if (Object.keys(files).length) {
+			const data = await SaveMove.encode(files);
+			if (data.length <= SaveMove.MAX_CHARS) to = NEW + '/moved.html?next=' + encodeURIComponent(next) + '#' + data;
+		}
+	} catch (e) { console.warn('Saves could not be read:', e); }
+	location.replace(to);
+}());
+</script>
 </body>
 </html>

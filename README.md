@@ -1,4 +1,4 @@
-# Childhood Games — playable web build
+# The Games Tin (old address)
 
-This repo holds only the built web version of the game, served by GitHub Pages.
-Play: https://springyboiii.github.io/childhood-games-play/
+The game moved to https://thegamestin.com/. This repo only holds the pages that forward old
+links there and carry saves over. Older builds are in the Git history.
