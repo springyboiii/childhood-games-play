@@ -1,4 +1,4 @@
-// Childhood Games ad layer: the CGAds shim between the page and Google's ad tags.
+// The Games Tin ad layer: the CGAds shim between the page and Google's ad tags.
 // Design and rules: docs/research/ui/ads.md ("How to turn ads on" is at the top).
 // Godot talks only to window.CGAds (game/ui/ads.gd); every callback carries one string.
 //

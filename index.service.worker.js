@@ -4,9 +4,9 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797625121|11275311';
+const CACHE_VERSION = '1798008064|5102823';
 /** @type {string} */
-const CACHE_PREFIX = 'Childhood Games-sw-cache-';
+const CACHE_PREFIX = 'The Games Tin-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 /** @type {string} */
 const OFFLINE_URL = 'index.offline.html';
@@ -22,6 +22,8 @@ const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 // Patched by tools/web/patch-sw.mjs: the engine lives in a cache keyed by its content hash.
 const ENGINE_FILE = 'index.wasm';
 const ENGINE_PREFIX = 'cg-engine-';
+// Godot's cache prefix is the project name; this one is from before the rename (D58).
+const OLD_NAME_PREFIX = 'Childhood Games-sw-cache-';
 const ENGINE_CACHE = ENGINE_PREFIX + 'fc74679e3b97f768';
 function cacheFor(name) {
 	return caches.open(name === ENGINE_FILE ? ENGINE_CACHE : CACHE_NAME);
@@ -35,7 +37,7 @@ self.addEventListener('activate', (event) => {
 	event.waitUntil(caches.keys().then(
 		function (keys) {
 			// Remove old caches.
-			return Promise.all(keys.filter((key) => (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) || (key.startsWith(ENGINE_PREFIX) && key !== ENGINE_CACHE)).map((key) => caches.delete(key)));
+			return Promise.all(keys.filter((key) => (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) || key.startsWith(OLD_NAME_PREFIX) || (key.startsWith(ENGINE_PREFIX) && key !== ENGINE_CACHE)).map((key) => caches.delete(key)));
 		}
 	).then(function () {
 		// Enable navigation preload if available.
